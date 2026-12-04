@@ -8,7 +8,11 @@
 #endregion
 #region Question 3
 //a) a) Identify at least three problems with this design from an encapsulation perspective.
-All fields are public so they can be accessed and modified directly
-    There is no validation so Weight and deliveryFee can have negative values
-    There is no control over how the data is changed which can lead to incorrect values
+//All fields are public so they can be accessed and modified directly
+//    There is no validation so Weight and deliveryFee can have negative values
+//    There is no control over how the data is changed which can lead to incorrect values
+#endregion
+#region Question 4
+//(b) How can private fields and public properties improve this design?
+Private fields protect the data from direct access public properties allow controlled access using get and set they can also validate values before assigning them
 #endregion
