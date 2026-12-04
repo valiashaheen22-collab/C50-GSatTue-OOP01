@@ -349,54 +349,111 @@
 
 #endregion
 #region     question 9
-//Add Method named AddShipment:  ● Adds the shipment to the first available position. ● Returns true if the shipment was added successfully. ● Returns false if the delivery center is full 
+#endregion
+#region question 10
+//6. In Main, build a Console Application that does the following:a) a. Create a DeliveryCenter.b) b. Read data for three shipments from the user.c) c. Create each Shipment and add it to the DeliveryCenter.e) e. Ask the user to enter a tracking code.g) g. Print the shipment if found; otherwise print:Shipment not found.h) Demonstrate the DeliveryAddress struct copy behavior.
 
 using System;
-
-public struct Shipment
-{
-    public string TrackingCode;
-}
-
-public struct DeliveryCenter
-{
-    private Shipment[] shipments;
-    private int count;
-
-    public DeliveryCenter()
-    {
-        shipments = new Shipment[10];
-        count = 0;
-    }
-
-    public bool AddShipment(Shipment shipment)
-    {
-        if (count < 10)
-        {
-            shipments[count] = shipment;
-            count++;
-
-            return true;
-        }
-        else
-        {
-            return false;
-        }
-    }
-}
 
 class Program
 {
     static void Main()
     {
+       
         DeliveryCenter center = new DeliveryCenter();
 
-        Shipment shipment1 = new Shipment();
-        shipment1.TrackingCode = "TR001";
+        Shipment[] shipments = new Shipment[3];
 
-        bool result = center.AddShipment(shipment1);
+        for (int i = 0; i < 3; i++)
+        {
+            Console.WriteLine("Enter Shipment " + (i + 1) + " Data");
 
-        Console.WriteLine(result);
+            Console.Write("Tracking Code: ");
+            string code = Console.ReadLine() ?? "";
+
+            Console.Write("Description: ");
+            string description = Console.ReadLine() ?? "";
+
+            Console.Write("Weight: ");
+            double weight = Convert.ToDouble(Console.ReadLine());
+
+            Console.Write("Delivery Fee: ");
+            decimal fee = Convert.ToDecimal(Console.ReadLine());
+
+            Console.Write("City: ");
+            string city = Console.ReadLine() ?? "";
+
+            Console.Write("Street: ");
+            string street = Console.ReadLine() ?? "";
+
+            Console.Write("Building Number: ");
+            int number = Convert.ToInt32(Console.ReadLine());
+
+            DeliveryAddress address =
+                new DeliveryAddress(city, street, number);
+
+            Shipment shipment =
+                new Shipment(code, description, weight, fee, address);
+
+            shipments[i] = shipment;
+
+            if (center.AddShipment(shipment))
+            {
+                Console.WriteLine("Shipment added successfully.");
+            }
+
+            Console.WriteLine();
+        }
+
+        
+        Console.WriteLine("--- All Shipments ---");
+
+        for (int i = 0; i < 3; i++)
+        {
+            shipments[i].PrintShipment();
+            Console.WriteLine();
+        }
+
+        
+        Console.Write("Enter a tracking code to search: ");
+        string searchCode = Console.ReadLine() ?? "";
+
+        
+        bool found = false;
+
+        for (int i = 0; i < 3; i++)
+        {
+            if (shipments[i].TrackingCode == searchCode)
+            {
+                Console.WriteLine("Shipment found:");
+                shipments[i].PrintShipment();
+
+                found = true;
+                break;
+            }
+        }
+
+        if (found == false)
+        {
+            Console.WriteLine("Shipment not found.");
+        }
+
+        
+        Console.WriteLine("--- Struct Copy Test ---");
+
+        DeliveryAddress original =
+            new DeliveryAddress("Cairo", "Tahrir Street", 15);
+
+        DeliveryAddress copy = original;
+
+        copy.Street = "Makram Ebeid Street";
+        copy.BuildingNumber = 20;
+
+        Console.WriteLine("Original Address: " +
+            original.GetFullAddress());
+
+        Console.WriteLine("Copied Address: " +
+            copy.GetFullAddress());
     }
 }
 
