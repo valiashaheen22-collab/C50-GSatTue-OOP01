@@ -4,5 +4,11 @@
 #endregion
 #region Question 2
 //b)  What happens when a Customer variable is copied into another variable and one variable modifies the object 
-A class is a reference type when we copy a class variable both variables refer to the same object in memory modifying the object through one variable will affect what we see through the other variable
+//A class is a reference type when we copy a class variable both variables refer to the same object in memory modifying the object through one variable will affect what we see through the other variable
+#endregion
+#region Question 3
+//a) a) Identify at least three problems with this design from an encapsulation perspective.
+All fields are public so they can be accessed and modified directly
+    There is no validation so Weight and deliveryFee can have negative values
+    There is no control over how the data is changed which can lead to incorrect values
 #endregion
