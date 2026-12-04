@@ -26,6 +26,52 @@
 //Create one DeliveryAddress value, copy it into a second variable, modify the copy, and print both values to prove that 
 //the original did not change.
 
+//using System;
+
+//public struct DeliveryAddress
+//{
+//    public string City;
+//    public string Street;
+//    public int BuildingNumber;
+
+//    public DeliveryAddress(string city, string street, int buildingNumber)
+//    {
+//        City = city;
+//        Street = street;
+//        BuildingNumber = buildingNumber;
+//    }
+
+//    public string GetFullAddress()
+//    {
+//        return City + ", " + Street + ", Building " + BuildingNumber;
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        DeliveryAddress address1 = new DeliveryAddress("Cairo", "Tahrir Street", 10);
+
+//        DeliveryAddress address2 = address1;
+
+//        address2.City = "Alexandria";
+
+//        Console.WriteLine(address1.GetFullAddress());
+//        Console.WriteLine(address2.GetFullAddress());
+//    }
+//}
+
+#endregion
+#region Question 6
+//.Ceate a Shipment struct The struct should contain the following private fields: 
+//● TrackingCode
+//● Description 
+//● Weight 
+//● DeliveryFee 
+//It should also contain a public property: Destination(DeliveryAddress) Apply proper encapsulation using public properties with the following validation rules:TrackingCode cannot be null, empty, or whitespace.Description cannot be null, empty, or whitespace. Weight must be greater than 0. DeliveryFee must be greater than 0If an invalid value is assigned, keep the previous valid value.
+//Add the following properties: TrackingCode: read - only from outside the struct.Description: read / write property with validation Weight: read / write property with validation.DeliveryFee: public getter and private setter.Destination: public read/ write property.EstimatedCost: a calculated property that returns: DeliveryFee + (Weight × 5) The EstimatedCost value must be calculated when requested and must not be stored in a separate field 
+
 using System;
 
 public struct DeliveryAddress
@@ -47,18 +93,98 @@ public struct DeliveryAddress
     }
 }
 
+public struct Shipment
+{
+    private string trackingCode;
+    private string description;
+    private double weight;
+    private decimal deliveryFee;
+
+    public string TrackingCode
+    {
+        get { return trackingCode; }
+    }
+
+    public string Description
+    {
+        get { return description; }
+        set
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                description = value;
+            }
+        }
+    }
+
+    public double Weight
+    {
+        get { return weight; }
+        set
+        {
+            if (value > 0)
+            {
+                weight = value;
+            }
+        }
+    }
+
+    public decimal DeliveryFee
+    {
+        get { return deliveryFee; }
+        private set
+        {
+            if (value > 0)
+            {
+                deliveryFee = value;
+            }
+        }
+    }
+
+    public DeliveryAddress Destination { get; set; }
+
+    public decimal EstimatedCost
+    {
+        get
+        {
+            return DeliveryFee + ((decimal)Weight * 5);
+        }
+    }
+
+    public Shipment(string code, string desc, double w, decimal fee, DeliveryAddress address)
+    {
+        if (string.IsNullOrWhiteSpace(code) ||
+            string.IsNullOrWhiteSpace(desc) ||
+            w <= 0 || fee <= 0)
+        {
+            throw new ArgumentException("Invalid shipment data");
+        }
+
+        trackingCode = code;
+        description = desc;
+        weight = w;
+        deliveryFee = fee;
+        Destination = address;
+    }
+}
+
 class Program
 {
     static void Main()
     {
-        DeliveryAddress address1 = new DeliveryAddress("Cairo", "Tahrir Street", 10);
+        DeliveryAddress address = new DeliveryAddress("Cairo", "Tahrir Street", 10);
 
-        DeliveryAddress address2 = address1;
+        Shipment shipment1 = new Shipment("TR001", "Books", 2, 40m, address);
 
-        address2.City = "Alexandria";
+        Console.WriteLine(shipment1.TrackingCode);
+        Console.WriteLine(shipment1.Description);
+        Console.WriteLine(shipment1.Weight);
+        Console.WriteLine(shipment1.DeliveryFee);
+        Console.WriteLine(shipment1.Destination.GetFullAddress());
+        Console.WriteLine(shipment1.EstimatedCost);
 
-        Console.WriteLine(address1.GetFullAddress());
-        Console.WriteLine(address2.GetFullAddress());
+        shipment1.Weight = -5;
+        Console.WriteLine(shipment1.Weight);
     }
 }
 
