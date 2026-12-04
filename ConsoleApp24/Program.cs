@@ -272,60 +272,116 @@
 //• UpdateDeliveryFee(decimal newFee): updates the fee only when newFee is greater than 0. 
 //• PrintShipment(): prints all shipment information, including the estimated cost
 
-using System;
+//using System;
 
-public struct DeliveryAddress
-{
-    public string City;
-    public string Street;
-    public int BuildingNumber;
-}
+//public struct DeliveryAddress
+//{
+//    public string City;
+//    public string Street;
+//    public int BuildingNumber;
+//}
+
+//public struct Shipment
+//{
+//    public string TrackingCode { get; set; }
+//    public string Description { get; set; }
+//    public double Weight { get; set; }
+//    public decimal DeliveryFee { get; private set; }
+//    public DeliveryAddress Destination { get; set; }
+
+//    public decimal EstimatedCost
+//    {
+//        get
+//        {
+//            return DeliveryFee + (decimal)Weight * 5;
+//        }
+//    }
+
+//    public Shipment(string code, string description,
+//                    double weight, decimal fee,
+//                    DeliveryAddress destination)
+//    {
+//        TrackingCode = code;
+//        Description = description;
+//        Weight = weight;
+//        DeliveryFee = fee;
+//        Destination = destination;
+//    }
+
+//    public void UpdateDeliveryFee(decimal newFee)
+//    {
+//        if (newFee > 0)
+//        {
+//            DeliveryFee = newFee;
+//        }
+//    }
+
+//    public void PrintShipment()
+//    {
+//        Console.WriteLine("Tracking Code: " + TrackingCode);
+//        Console.WriteLine("Description: " + Description);
+//        Console.WriteLine("Weight: " + Weight);
+//        Console.WriteLine("Delivery Fee: " + DeliveryFee);
+//        Console.WriteLine("City: " + Destination.City);
+//        Console.WriteLine("Street: " + Destination.Street);
+//        Console.WriteLine("Building Number: " + Destination.BuildingNumber);
+//        Console.WriteLine("Estimated Cost: " + EstimatedCost);
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        DeliveryAddress address = new DeliveryAddress();
+
+//        address.City = "Cairo";
+//        address.Street = "Tahrir";
+//        address.BuildingNumber = 10;
+
+//        Shipment shipment = new Shipment("TR001", "Books", 2, 50m, address);
+
+//        shipment.UpdateDeliveryFee(60m);
+
+//        shipment.PrintShipment();
+//    }
+//}
+
+#endregion
+#region     question 9
+//Add Method named AddShipment:  ● Adds the shipment to the first available position. ● Returns true if the shipment was added successfully. ● Returns false if the delivery center is full 
+
+using System;
 
 public struct Shipment
 {
-    public string TrackingCode { get; set; }
-    public string Description { get; set; }
-    public double Weight { get; set; }
-    public decimal DeliveryFee { get; private set; }
-    public DeliveryAddress Destination { get; set; }
+    public string TrackingCode;
+}
 
-    public decimal EstimatedCost
+public struct DeliveryCenter
+{
+    private Shipment[] shipments;
+    private int count;
+
+    public DeliveryCenter()
     {
-        get
+        shipments = new Shipment[10];
+        count = 0;
+    }
+
+    public bool AddShipment(Shipment shipment)
+    {
+        if (count < 10)
         {
-            return DeliveryFee + (decimal)Weight * 5;
+            shipments[count] = shipment;
+            count++;
+
+            return true;
         }
-    }
-
-    public Shipment(string code, string description,
-                    double weight, decimal fee,
-                    DeliveryAddress destination)
-    {
-        TrackingCode = code;
-        Description = description;
-        Weight = weight;
-        DeliveryFee = fee;
-        Destination = destination;
-    }
-
-    public void UpdateDeliveryFee(decimal newFee)
-    {
-        if (newFee > 0)
+        else
         {
-            DeliveryFee = newFee;
+            return false;
         }
-    }
-
-    public void PrintShipment()
-    {
-        Console.WriteLine("Tracking Code: " + TrackingCode);
-        Console.WriteLine("Description: " + Description);
-        Console.WriteLine("Weight: " + Weight);
-        Console.WriteLine("Delivery Fee: " + DeliveryFee);
-        Console.WriteLine("City: " + Destination.City);
-        Console.WriteLine("Street: " + Destination.Street);
-        Console.WriteLine("Building Number: " + Destination.BuildingNumber);
-        Console.WriteLine("Estimated Cost: " + EstimatedCost);
     }
 }
 
@@ -333,17 +389,14 @@ class Program
 {
     static void Main()
     {
-        DeliveryAddress address = new DeliveryAddress();
+        DeliveryCenter center = new DeliveryCenter();
 
-        address.City = "Cairo";
-        address.Street = "Tahrir";
-        address.BuildingNumber = 10;
+        Shipment shipment1 = new Shipment();
+        shipment1.TrackingCode = "TR001";
 
-        Shipment shipment = new Shipment("TR001", "Books", 2, 50m, address);
+        bool result = center.AddShipment(shipment1);
 
-        shipment.UpdateDeliveryFee(60m);
-
-        shipment.PrintShipment();
+        Console.WriteLine(result);
     }
 }
 
