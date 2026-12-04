@@ -72,6 +72,131 @@
 //It should also contain a public property: Destination(DeliveryAddress) Apply proper encapsulation using public properties with the following validation rules:TrackingCode cannot be null, empty, or whitespace.Description cannot be null, empty, or whitespace. Weight must be greater than 0. DeliveryFee must be greater than 0If an invalid value is assigned, keep the previous valid value.
 //Add the following properties: TrackingCode: read - only from outside the struct.Description: read / write property with validation Weight: read / write property with validation.DeliveryFee: public getter and private setter.Destination: public read/ write property.EstimatedCost: a calculated property that returns: DeliveryFee + (Weight × 5) The EstimatedCost value must be calculated when requested and must not be stored in a separate field 
 
+//using System;
+
+//public struct DeliveryAddress
+//{
+//    public string City;
+//    public string Street;
+//    public int BuildingNumber;
+
+//    public DeliveryAddress(string city, string street, int buildingNumber)
+//    {
+//        City = city;
+//        Street = street;
+//        BuildingNumber = buildingNumber;
+//    }
+
+//    public string GetFullAddress()
+//    {
+//        return City + ", " + Street + ", Building " + BuildingNumber;
+//    }
+//}
+
+//public struct Shipment
+//{
+//    private string trackingCode;
+//    private string description;
+//    private double weight;
+//    private decimal deliveryFee;
+
+//    public string TrackingCode
+//    {
+//        get { return trackingCode; }
+//    }
+
+//    public string Description
+//    {
+//        get { return description; }
+//        set
+//        {
+//            if (!string.IsNullOrWhiteSpace(value))
+//            {
+//                description = value;
+//            }
+//        }
+//    }
+
+//    public double Weight
+//    {
+//        get { return weight; }
+//        set
+//        {
+//            if (value > 0)
+//            {
+//                weight = value;
+//            }
+//        }
+//    }
+
+//    public decimal DeliveryFee
+//    {
+//        get { return deliveryFee; }
+//        private set
+//        {
+//            if (value > 0)
+//            {
+//                deliveryFee = value;
+//            }
+//        }
+//    }
+
+//    public DeliveryAddress Destination { get; set; }
+
+//    public decimal EstimatedCost
+//    {
+//        get
+//        {
+//            return DeliveryFee + ((decimal)Weight * 5);
+//        }
+//    }
+
+//    public Shipment(string code, string desc, double w, decimal fee, DeliveryAddress address)
+//    {
+//        if (string.IsNullOrWhiteSpace(code) ||
+//            string.IsNullOrWhiteSpace(desc) ||
+//            w <= 0 || fee <= 0)
+//        {
+//            throw new ArgumentException("Invalid shipment data");
+//        }
+
+//        trackingCode = code;
+//        description = desc;
+//        weight = w;
+//        deliveryFee = fee;
+//        Destination = address;
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        DeliveryAddress address = new DeliveryAddress("Cairo", "Tahrir Street", 10);
+
+//        Shipment shipment1 = new Shipment("TR001", "Books", 2, 40m, address);
+
+//        Console.WriteLine(shipment1.TrackingCode);
+//        Console.WriteLine(shipment1.Description);
+//        Console.WriteLine(shipment1.Weight);
+//        Console.WriteLine(shipment1.DeliveryFee);
+//        Console.WriteLine(shipment1.Destination.GetFullAddress());
+//        Console.WriteLine(shipment1.EstimatedCost);
+
+//        shipment1.Weight = -5;
+//        Console.WriteLine(shipment1.Weight);
+//    }
+//}
+
+#endregion
+#region Question 7
+//Add constructor overloading to Shipment: 
+//• The first constructor receives only trackingCode. 
+//• The first constructor uses default values: Description = "Unknown", Weight = 1, DeliveryFee = 50, and a
+//default destination. 
+//• The second constructor receives trackingCode, description, weight, deliveryFee, and destination. 
+//• Each constructor must initialize the object with valid data. 
+
 using System;
 
 public struct DeliveryAddress
@@ -79,18 +204,6 @@ public struct DeliveryAddress
     public string City;
     public string Street;
     public int BuildingNumber;
-
-    public DeliveryAddress(string city, string street, int buildingNumber)
-    {
-        City = city;
-        Street = street;
-        BuildingNumber = buildingNumber;
-    }
-
-    public string GetFullAddress()
-    {
-        return City + ", " + Street + ", Building " + BuildingNumber;
-    }
 }
 
 public struct Shipment
@@ -100,71 +213,39 @@ public struct Shipment
     private double weight;
     private decimal deliveryFee;
 
-    public string TrackingCode
-    {
-        get { return trackingCode; }
-    }
-
-    public string Description
-    {
-        get { return description; }
-        set
-        {
-            if (!string.IsNullOrWhiteSpace(value))
-            {
-                description = value;
-            }
-        }
-    }
-
-    public double Weight
-    {
-        get { return weight; }
-        set
-        {
-            if (value > 0)
-            {
-                weight = value;
-            }
-        }
-    }
-
-    public decimal DeliveryFee
-    {
-        get { return deliveryFee; }
-        private set
-        {
-            if (value > 0)
-            {
-                deliveryFee = value;
-            }
-        }
-    }
-
     public DeliveryAddress Destination { get; set; }
 
-    public decimal EstimatedCost
+    public Shipment(string trackingCode)
     {
-        get
+        if (string.IsNullOrWhiteSpace(trackingCode))
         {
-            return DeliveryFee + ((decimal)Weight * 5);
+            throw new ArgumentException("Invalid tracking code");
         }
+
+        this.trackingCode = trackingCode;
+        description = "Unknown";
+        weight = 1;
+        deliveryFee = 50m;
+        Destination = new DeliveryAddress();
     }
 
-    public Shipment(string code, string desc, double w, decimal fee, DeliveryAddress address)
+    public Shipment(string trackingCode, string description,
+                    double weight, decimal deliveryFee,
+                    DeliveryAddress destination)
     {
-        if (string.IsNullOrWhiteSpace(code) ||
-            string.IsNullOrWhiteSpace(desc) ||
-            w <= 0 || fee <= 0)
+        if (string.IsNullOrWhiteSpace(trackingCode) ||
+            string.IsNullOrWhiteSpace(description) ||
+            weight <= 0 || double.IsNaN(weight) ||
+            deliveryFee <= 0)
         {
             throw new ArgumentException("Invalid shipment data");
         }
 
-        trackingCode = code;
-        description = desc;
-        weight = w;
-        deliveryFee = fee;
-        Destination = address;
+        this.trackingCode = trackingCode;
+        this.description = description;
+        this.weight = weight;
+        this.deliveryFee = deliveryFee;
+        Destination = destination;
     }
 }
 
@@ -172,19 +253,16 @@ class Program
 {
     static void Main()
     {
-        DeliveryAddress address = new DeliveryAddress("Cairo", "Tahrir Street", 10);
+        Shipment shipment1 = new Shipment("TR001");
 
-        Shipment shipment1 = new Shipment("TR001", "Books", 2, 40m, address);
+        DeliveryAddress address = new DeliveryAddress();
+        address.City = "Cairo";
+        address.Street = "Tahrir";
+        address.BuildingNumber = 10;
 
-        Console.WriteLine(shipment1.TrackingCode);
-        Console.WriteLine(shipment1.Description);
-        Console.WriteLine(shipment1.Weight);
-        Console.WriteLine(shipment1.DeliveryFee);
-        Console.WriteLine(shipment1.Destination.GetFullAddress());
-        Console.WriteLine(shipment1.EstimatedCost);
+        Shipment shipment2 = new Shipment("TR002", "Books", 2, 40m, address);
 
-        shipment1.Weight = -5;
-        Console.WriteLine(shipment1.Weight);
+        Console.WriteLine("Shipments created successfully");
     }
 }
 
