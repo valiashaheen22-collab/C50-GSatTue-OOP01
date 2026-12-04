@@ -14,5 +14,52 @@
 #endregion
 #region Question 4
 //(b) How can private fields and public properties improve this design?
-Private fields protect the data from direct access public properties allow controlled access using get and set they can also validate values before assigning them
+//Private fields protect the data from direct access public properties allow controlled access using get and set they can also validate values before assigning them
+#endregion
+#region Question 5
+// Create a DeliveryAddress struct with: 
+//• City of type string. 
+//• Street of type string. 
+//• BuildingNumber of type int. 
+//• A constructor that initializes all fields. 
+//• A GetFullAddress() method that returns the complete address as one string. 
+//Create one DeliveryAddress value, copy it into a second variable, modify the copy, and print both values to prove that 
+//the original did not change.
+
+using System;
+
+public struct DeliveryAddress
+{
+    public string City;
+    public string Street;
+    public int BuildingNumber;
+
+    public DeliveryAddress(string city, string street, int buildingNumber)
+    {
+        City = city;
+        Street = street;
+        BuildingNumber = buildingNumber;
+    }
+
+    public string GetFullAddress()
+    {
+        return City + ", " + Street + ", Building " + BuildingNumber;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        DeliveryAddress address1 = new DeliveryAddress("Cairo", "Tahrir Street", 10);
+
+        DeliveryAddress address2 = address1;
+
+        address2.City = "Alexandria";
+
+        Console.WriteLine(address1.GetFullAddress());
+        Console.WriteLine(address2.GetFullAddress());
+    }
+}
+
 #endregion
