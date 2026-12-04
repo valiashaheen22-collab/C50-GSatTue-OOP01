@@ -197,6 +197,81 @@
 //• The second constructor receives trackingCode, description, weight, deliveryFee, and destination. 
 //• Each constructor must initialize the object with valid data. 
 
+//using System;
+
+//public struct DeliveryAddress
+//{
+//    public string City;
+//    public string Street;
+//    public int BuildingNumber;
+//}
+
+//public struct Shipment
+//{
+//    private string trackingCode;
+//    private string description;
+//    private double weight;
+//    private decimal deliveryFee;
+
+//    public DeliveryAddress Destination { get; set; }
+
+//    public Shipment(string trackingCode)
+//    {
+//        if (string.IsNullOrWhiteSpace(trackingCode))
+//        {
+//            throw new ArgumentException("Invalid tracking code");
+//        }
+
+//        this.trackingCode = trackingCode;
+//        description = "Unknown";
+//        weight = 1;
+//        deliveryFee = 50m;
+//        Destination = new DeliveryAddress();
+//    }
+
+//    public Shipment(string trackingCode, string description,
+//                    double weight, decimal deliveryFee,
+//                    DeliveryAddress destination)
+//    {
+//        if (string.IsNullOrWhiteSpace(trackingCode) ||
+//            string.IsNullOrWhiteSpace(description) ||
+//            weight <= 0 || double.IsNaN(weight) ||
+//            deliveryFee <= 0)
+//        {
+//            throw new ArgumentException("Invalid shipment data");
+//        }
+
+//        this.trackingCode = trackingCode;
+//        this.description = description;
+//        this.weight = weight;
+//        this.deliveryFee = deliveryFee;
+//        Destination = destination;
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        Shipment shipment1 = new Shipment("TR001");
+
+//        DeliveryAddress address = new DeliveryAddress();
+//        address.City = "Cairo";
+//        address.Street = "Tahrir";
+//        address.BuildingNumber = 10;
+
+//        Shipment shipment2 = new Shipment("TR002", "Books", 2, 40m, address);
+
+//        Console.WriteLine("Shipments created successfully");
+//    }
+//}
+
+#endregion
+#region  question 8
+//. Add the following methods to Shipment: 
+//• UpdateDeliveryFee(decimal newFee): updates the fee only when newFee is greater than 0. 
+//• PrintShipment(): prints all shipment information, including the estimated cost
+
 using System;
 
 public struct DeliveryAddress
@@ -208,44 +283,49 @@ public struct DeliveryAddress
 
 public struct Shipment
 {
-    private string trackingCode;
-    private string description;
-    private double weight;
-    private decimal deliveryFee;
-
+    public string TrackingCode { get; set; }
+    public string Description { get; set; }
+    public double Weight { get; set; }
+    public decimal DeliveryFee { get; private set; }
     public DeliveryAddress Destination { get; set; }
 
-    public Shipment(string trackingCode)
+    public decimal EstimatedCost
     {
-        if (string.IsNullOrWhiteSpace(trackingCode))
+        get
         {
-            throw new ArgumentException("Invalid tracking code");
+            return DeliveryFee + (decimal)Weight * 5;
         }
-
-        this.trackingCode = trackingCode;
-        description = "Unknown";
-        weight = 1;
-        deliveryFee = 50m;
-        Destination = new DeliveryAddress();
     }
 
-    public Shipment(string trackingCode, string description,
-                    double weight, decimal deliveryFee,
+    public Shipment(string code, string description,
+                    double weight, decimal fee,
                     DeliveryAddress destination)
     {
-        if (string.IsNullOrWhiteSpace(trackingCode) ||
-            string.IsNullOrWhiteSpace(description) ||
-            weight <= 0 || double.IsNaN(weight) ||
-            deliveryFee <= 0)
-        {
-            throw new ArgumentException("Invalid shipment data");
-        }
-
-        this.trackingCode = trackingCode;
-        this.description = description;
-        this.weight = weight;
-        this.deliveryFee = deliveryFee;
+        TrackingCode = code;
+        Description = description;
+        Weight = weight;
+        DeliveryFee = fee;
         Destination = destination;
+    }
+
+    public void UpdateDeliveryFee(decimal newFee)
+    {
+        if (newFee > 0)
+        {
+            DeliveryFee = newFee;
+        }
+    }
+
+    public void PrintShipment()
+    {
+        Console.WriteLine("Tracking Code: " + TrackingCode);
+        Console.WriteLine("Description: " + Description);
+        Console.WriteLine("Weight: " + Weight);
+        Console.WriteLine("Delivery Fee: " + DeliveryFee);
+        Console.WriteLine("City: " + Destination.City);
+        Console.WriteLine("Street: " + Destination.Street);
+        Console.WriteLine("Building Number: " + Destination.BuildingNumber);
+        Console.WriteLine("Estimated Cost: " + EstimatedCost);
     }
 }
 
@@ -253,16 +333,17 @@ class Program
 {
     static void Main()
     {
-        Shipment shipment1 = new Shipment("TR001");
-
         DeliveryAddress address = new DeliveryAddress();
+
         address.City = "Cairo";
         address.Street = "Tahrir";
         address.BuildingNumber = 10;
 
-        Shipment shipment2 = new Shipment("TR002", "Books", 2, 40m, address);
+        Shipment shipment = new Shipment("TR001", "Books", 2, 50m, address);
 
-        Console.WriteLine("Shipments created successfully");
+        shipment.UpdateDeliveryFee(60m);
+
+        shipment.PrintShipment();
     }
 }
 
